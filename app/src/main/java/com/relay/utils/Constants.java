@@ -30,7 +30,7 @@ public final class Constants {
     public static final int WIFI_DIRECT_PORT = 8988;
     public static final int SOCKET_TIMEOUT_MS = 10_000;
     // Replace with your deployed WebSocket relay server URL (e.g. wss://your-app.onrender.com)
-    public static final String INTERNET_RELAY_URL = "";
+    public static final String INTERNET_RELAY_URL = "wss://relay-lts8.onrender.com";
     public static final String INTERNET_RELAY_PEER_ID = "internet_relay";
 
     // Cryptography

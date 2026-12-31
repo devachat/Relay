@@ -274,7 +274,9 @@ Relay/
 2. Wait for Gradle Sync to finish.
 3. Run tests: right-click `app/src/test/java/com/relay` → **Run 'Tests in com.relay'** (Gradle).
 4. Build APK: **`≡` → Build → Generate App Bundles or APKs → Generate APKs** (`app/build/outputs/apk/debug/app-debug.apk`).
-5. *(Optional for cross-city internet chat)*: Deploy `server/` on **Render.com** (`python relay_server.py`), paste your `wss://...` URL into `INTERNET_RELAY_URL` in [Constants.java](file:///c:/Users/cdeva/OneDrive/Desktop/Relay/app/src/main/java/com/relay/utils/Constants.java#L33), and rebuild the APK.
+5. **Cross-City Internet Relay (Live on Render)**:
+   - Configured `INTERNET_RELAY_URL` in [Constants.java](file:///c:/Users/cdeva/OneDrive/Desktop/Relay/app/src/main/java/com/relay/utils/Constants.java#L33) to `wss://relay-lts8.onrender.com` (hosted from `server/relay_server.py`).
+   - *Note*: Render's free tier sleeps after 15 minutes of no traffic and takes ~30 seconds to wake up on the first connection — `InternetTransport` automatically retries every 5 seconds until it connects.
 
 ---
 
