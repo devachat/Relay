@@ -39,25 +39,26 @@ flowchart TD
 
 ---
 
-## 2. How Relay Chooses Internet, Wi-Fi Direct, or Bluetooth
+## 2. How Relay Chooses Which Connection to Use (Decision Flow)
+
+When you tap **Send**, Relay automatically picks the best available path in this exact order:
 
 ```mermaid
 flowchart TD
-    START["App Starts / Finds a Nearby Phone"] --> NET_CHK{"Internet On AND<br/>Server URL Set?"}
-    NET_CHK -->|"Yes"| INET_CONN["Connect to Internet Relay Server<br/>Share presence &amp; route messages"]
-    NET_CHK -->|"No"| LOCAL_ONLY["Use Local Connections Only"]
-    INET_CONN --> LOCAL_CHK{"Nearby Phone Found?"}
-    LOCAL_ONLY --> LOCAL_CHK
-    LOCAL_CHK -->|"Wi-Fi Direct"| WIFI_OK{"Wi-Fi Turned On?"}
-    WIFI_OK -->|"Yes"| WIFI_CONN["Connect via Wi-Fi Direct<br/>(Replaces Bluetooth if active)"]
-    WIFI_OK -->|"No"| BT_WAIT["Wait for Bluetooth"]
-    LOCAL_CHK -->|"Bluetooth"| WIFI_OFF{"Wi-Fi Off?"}
-    WIFI_OFF -->|"Yes"| BT_CONN["Connect via Bluetooth<br/>(No manual pairing needed)"]
-    WIFI_OFF -->|"No"| BT_DELAY["Wait 3 seconds for Wi-Fi Direct"]
-    BT_DELAY --> WIFI_ACT{"Wi-Fi Direct Connected?"}
-    WIFI_ACT -->|"Yes"| KEEP_WIFI["Keep Wi-Fi Direct"]
-    WIFI_ACT -->|"No"| BT_CONN
+    SEND["You Tap Send Message"] --> DIRECT{"Is Receiver Connected<br/>Directly Nearby?"}
+
+    DIRECT -->|"Yes (Wi-Fi Direct)"| USE_WIFI["1. Send Directly via Wi-Fi Direct<br/>(Fastest local transfer, no internet needed)"]
+    DIRECT -->|"Yes (Bluetooth)"| USE_BT["2. Send Directly via Bluetooth<br/>(Offline backup when Wi-Fi is off)"]
+
+    DIRECT -->|"No (Not Nearby / Different City)"| HAS_NET{"Does Your Phone<br/>Have Internet?"}
+    HAS_NET -->|"Yes (Mobile Data / Wi-Fi)"| USE_INET["3. Send via Internet Relay<br/>(wss://relay-lts8.onrender.com)"]
+    HAS_NET -->|"No (You Are Offline)"| HAS_NEIGHBOR{"Any Nearby Relay Phone<br/>Connected via BT / Wi-Fi Direct?"}
+
+    HAS_NEIGHBOR -->|"Yes"| HOP["4. Send to Nearby Phone (Mesh Hop)<br/>Middle phone forwards via Internet or next hop"]
+    HAS_NEIGHBOR -->|"No"| QUEUE["5. Save in MessageQueue (Status: ◷)<br/>Auto-retries every 15s (up to 5x) or Tap to Retry"]
 ```
+
+- **Upgrading Automatically**: If two nearby phones start on **Bluetooth** and **Wi-Fi Direct** connects 3 seconds later, `ConnectionManager` automatically upgrades the chat to **Wi-Fi Direct** and closes the slower Bluetooth link.
 
 ---
 
