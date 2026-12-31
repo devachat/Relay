@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Yellow circular background -->
+    <path
+        android:fillColor="#FBBC04"
+        android:pathData="M54,4A50,50 0 1,1 54,104A50,50 0 1,1 54,4Z" />
+
+    <!-- Puffy white chat cloud -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43,35C36.37,35 31,40.37 31,47C31,47.55 31.04,48.09 31.11,48.62C27.54,50.17 25,53.72 25,57.86C25,63.46 29.54,68 35.14,68L36,68L33,76L42.5,68L71,68C77.63,68 83,62.63 83,56C83,49.84 78.36,44.76 72.38,44.08C70.48,38.79 65.43,35 59.5,35C56.86,35 54.41,35.75 52.34,37.05C49.93,35.74 47.07,35 43,35Z" />
+</vector>

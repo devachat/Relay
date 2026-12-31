@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Relay Black & Yellow Palette -->
+    <color name="relay_bg_dark">#0D0D0D</color>
+    <color name="relay_surface_dark">#1C1C1E</color>
+    <color name="relay_surface_elevated">#252528</color>
+    <color name="relay_nav_bar">#0D0D0D</color>
+    <color name="relay_nav_pill">#332800</color>
+
+    <!-- Yellow Accents -->
+    <color name="relay_yellow_accent">#FBBC04</color>
+    <color name="relay_yellow_primary">#FBBC04</color>
+    <color name="relay_outgoing_bubble">#382C00</color>
+    <color name="relay_incoming_bubble">#1C1C1E</color>
+    <color name="relay_check_gold">#FBBC04</color>
+
+    <!-- Chips, Dividers & Avatars -->
+    <color name="relay_chip_bg">#1C1C1E</color>
+    <color name="relay_chip_active_bg">#332800</color>
+    <color name="relay_chip_active_text">#FBBC04</color>
+    <color name="relay_avatar_bg">#2C2C2E</color>
+    <color name="relay_divider">#262629</color>
+
+    <!-- Typography -->
+    <color name="relay_text_primary">#F5F5F5</color>
+    <color name="relay_text_secondary">#9E9EA4</color>
+    <color name="relay_e2ee_banner">#1C1A12</color>
+    <color name="relay_e2ee_text">#FBBC04</color>
+</resources>
